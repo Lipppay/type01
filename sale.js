@@ -16,7 +16,7 @@ const SALE = {
   name: '11.11',
   robokassa: 'https://auth.robokassa.ru/merchant/Invoice/PF4ocN_KYkeHFHLJEgjBaQ',
 };
-const PRICE = { rub: 1200, usd: 14 };
+const PRICE = { rub: 1500, usd: 18 };
 
 (() => {
   const start = Date.parse(SALE.start);
