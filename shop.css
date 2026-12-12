@@ -3,3 +3,5 @@
 .logo.shop-logo sup{font-size:.42em;font-weight:600;letter-spacing:0;line-height:1;margin:.02em 0 0 .02em;vertical-align:top;color:inherit}
 .logo.shop-logo:hover{opacity:.7}
 footer .logo.shop-logo{font-size:24px}
+
+.app-icon{width:40px;height:40px;border-radius:9px;flex:none}.apps-sub{color:var(--muted);font-size:13px;line-height:1.6;margin:44px 0 -26px}.inside .file-row+.file-row{margin-top:12px}.pc-only{font-size:13px;line-height:1.6;color:#b9bbc2;margin:22px 0 0}.pc-only span{color:var(--accent);margin-right:6px}.hero-bottom .pc-only{margin:0;max-width:560px;text-align:right;font-size:13px;color:#b9bbc2}@media(max-width:700px){.hero-bottom .pc-only{text-align:left;font-size:12px}.apps-sub{margin:30px 0 -18px}}
