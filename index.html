@@ -100,7 +100,7 @@ footer a{pointer-events:auto}
   <div class="hint" id="hint"><i></i>Нажми на корзинку</div>
   <section class="shelf" id="shelf" aria-label="Продукты">
     <article class="card" id="c-type01"><div class="slot"><div class="obj" id="o-type01"></div></div>
-      <div class="info"><h3>Type/01</h3><p>Пак текстовых анимаций для DaVinci Resolve</p><a class="go" href="type01/">Смотреть <span>→</span></a></div></article>
+      <div class="info"><h3>Type/01</h3><p>Пак текстовых анимаций для 4 программ</p><a class="go" href="type01/">Смотреть <span>→</span></a></div></article>
     <article class="card" id="c-glass"><div class="slot"><div class="obj" id="o-glass"></div></div>
       <div class="info"><h3>Liquid Glass</h3><p>Эффект жидкого стекла для DaVinci Resolve</p><a class="go" href="liquid-glass/">Смотреть <span>→</span></a></div></article>
     <article class="card" id="c-cw"><div class="slot"><div class="obj" id="o-cw"></div></div>
@@ -160,6 +160,7 @@ function makeRig(obj, pose, poseLive, scale, lift) {
 const scaleFor = () => innerWidth <= 760 ? Math.min(.17, (innerHeight - 236) / 3 / 1150) : Math.min(.4, innerHeight / 2300 + .02);
 
 // ---------- Type/01 box (the promo v5 design)
+const APPS = ['davinci', 'premiere', 'aftereffects', 'capcut'];
 function buildType01() {
   const BW = 700, BH = 900, BD = 200, fill = '#121214', s = scaleFor();
   const { rig, face } = makeRig($('o-type01'), 'rotateX(-11deg) rotateY(30deg)', 'rotateX(-9deg) rotateY(18deg)', s, BH * s / 2 + 8);
@@ -168,15 +169,15 @@ function buildType01() {
   face(rig, BW, BD, `rotateX(-90deg) translateZ(${BH / 2}px)`, 'rgb(14,14,16)', fill);
   const F = face(rig, BW, BH, `translateZ(${BD / 2}px)`, 'linear-gradient(180deg,rgb(31,32,36),rgb(11,11,13))', fill);
   F.style.boxShadow = 'inset 0 0 0 2px rgb(64,65,70)';
-  const order = ['01 Wave Rise', '02 Wave Out', '03 Wave Drop', '04 Left Rise', '05 Random Rise', '06 Rise Words', '07 Drop In', '08 Drop Inside', '09 Drop Outside', '10 Drop Words', '11 Blur Right', '12 Left Blur', '13 Type Left', '14 Type Right', '15 Echo Reveal', '16 Punch Pop', '17 Soft Pop', '18 Timer Min', '19 Timer Sec', '20 Snake Text', '21 Domino Rise', '0.1 First', '0.2 Second', '0.3 Third', '0.4 Fourth', '0.5 Fifth', '0.6 Sixth', '0.7 Seventh', '0.8 Eighth', '0.9 Last'];
+  const order = ['01 Wave Rise', '02 Wave Out', '03 Wave Drop', '04 Left Rise', '05 Random Rise', '06 Rise Words', '07 Drop In', '08 Drop Inside', '09 Drop Outside', '10 Drop Words', '11 Blur Right', '12 Left Blur', '13 Type Left', '14 Type Right', '15 Echo Reveal', '16 Punch Pop', '17 Soft Pop', '20 Snake Text', '21 Domino Rise', '26 Slide Up', '27 Slide Down', '28 Slide Left', '29 Slide Right', '0.1 First', '0.2 Second', '0.3 Third', '0.4 Fourth', '0.5 Fifth', '0.6 Sixth', '0.7 Seventh', '0.8 Eighth', '0.9 Last'];
   order.forEach((n, i) => {
-    const cx = BW / 2 + (i < 15 ? -166 : 166), cy = 113.5 + 50 * (i % 15);
+    const cx = BW / 2 + (i < 16 ? -166 : 166), cy = 113.5 + 50 * (i % 16);
     const c = el('div', '', { position: 'absolute', left: cx - 150 + 'px', top: cy - 21.5 + 'px', width: '298px', height: '41px', border: '1px solid #2a2a2d', borderRadius: '6px', background: '#242426', boxSizing: 'content-box' });
     const im = el('img', '', { position: 'absolute', left: '1px', top: '1px', width: '70px', height: '39px', borderRadius: '4.5px', objectFit: 'cover' }); im.src = 'assets/presets/' + n + '.png'; im.alt = ''; c.appendChild(im);
     const t = el('span', '', { position: 'absolute', left: '83px', top: 0, lineHeight: '41px', font: `500 15.5px ${SYS}`, color: '#cecdd2', whiteSpace: 'nowrap' }); t.textContent = n; c.appendChild(t);
     F.appendChild(c);
   });
-  const scr = el('div', 'screen'); const vid = el('video'); Object.assign(vid, { muted: true, loop: true, playsInline: true, preload: 'none' }); vid.src = 'assets/demo-v4.mp4'; scr.appendChild(vid); F.appendChild(scr);
+  const scr = el('div', 'screen'); const vid = el('video'); Object.assign(vid, { muted: true, loop: true, playsInline: true, preload: 'none' }); vid.src = 'assets/demo-v7.mp4'; scr.appendChild(vid); F.appendChild(scr);
   F.appendChild(el('div', 'shade', { background: 'linear-gradient(180deg,transparent 30%,rgba(8,8,10,.8) 52%,rgba(8,8,10,.8))' }));
   const s1 = svgIn(F, BW, BH);
   s1.appendChild(sv('text', { x: 34, y: 52, 'font-family': SYS, 'font-weight': 600, 'font-size': 24, fill: 'rgb(150,150,156)' }, 'Titles'));
@@ -184,8 +185,7 @@ function buildType01() {
   s1.appendChild(sv('line', { x1: 34, y1: 66, x2: BW - 34, y2: 66, stroke: 'rgb(55,55,60)', 'stroke-width': 2 }));
   const tt = sv('text', { x: 44, y: 610, 'font-family': SYS, 'font-weight': 900, fill: '#fff', 'letter-spacing': -3 }, 'Type/01'); s1.appendChild(tt); fit(tt, BW - 88, 170);
   const st = sv('text', { x: 46, y: 690, 'font-family': SYS, 'font-weight': 900, fill: 'rgb(255,150,40)', 'letter-spacing': 3 }, 'TEXT ANIMATION PACK'); s1.appendChild(st); fit(st, BW - 92, 60);
-  s1.appendChild(sv('image', { href: 'assets/davinci.png', x: 44, y: 772, width: 62, height: 62 }));
-  s1.appendChild(sv('text', { x: 122, y: 812, 'font-family': SYS, 'font-weight': 600, 'font-size': 30, fill: 'rgb(225,225,230)' }, 'for DaVinci Resolve'));
+  APPS.forEach((a, i) => s1.appendChild(sv('image', { href: 'assets/apps/' + a + '.png', x: 44 + i * 80, y: 768, width: 64, height: 64 })));
   F.appendChild(el('div', 'shade', { background: 'linear-gradient(118deg,rgba(255,255,255,.09) 0%,rgba(255,255,255,.025) 22%,transparent 46%)' }));
   const L = face(rig, BD, BH, `rotateY(-90deg) translateZ(${BW / 2}px)`, 'linear-gradient(180deg,rgb(24,24,27),rgb(9,9,11))', fill);
   L.style.boxShadow = 'inset 0 0 0 2px rgb(56,57,62)';
@@ -193,7 +193,7 @@ function buildType01() {
   const ta = sv('text', { x: 0, 'font-family': SYS, 'font-weight': 900, fill: '#fff' }, 'TYPE/01'), tb = sv('text', { 'font-family': SYS, 'font-weight': 900, fill: 'rgb(255,150,40)', 'letter-spacing': 2 }, 'TEXT ANIMATION PACK');
   g.appendChild(ta); g.appendChild(tb);
   let fa = 74, fb = 46; for (;;) { ta.setAttribute('font-size', fa); tb.setAttribute('font-size', fb); const la = ta.getComputedTextLength(), lb = tb.getComputedTextLength(); if (la + 28 + lb <= 700 || fa < 20) { const base = BD / 2 + fa * .36; ta.setAttribute('y', base); tb.setAttribute('y', base); tb.setAttribute('x', la + 28); break; } fa -= 2; fb -= 1; }
-  s2.appendChild(sv('image', { href: 'assets/davinci.png', x: 65, y: 790, width: 70, height: 70 }));
+  APPS.forEach((a, i) => s2.appendChild(sv('image', { href: 'assets/apps/' + a + '.png', x: 44 + (i % 2) * 60, y: 764 + (i >> 1) * 60, width: 52, height: 52 })));
   L.appendChild(el('div', 'shade', { background: 'rgba(0,0,0,.28)' }));
   const T = face(rig, BW, BD, `rotateX(90deg) translateZ(${BH / 2}px)`, 'linear-gradient(180deg,rgb(48,48,53),rgb(30,30,33))', fill);
   T.style.boxShadow = 'inset 0 0 0 2px rgb(70,70,76)';
