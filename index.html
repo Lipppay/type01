@@ -169,23 +169,18 @@ function buildType01() {
   face(rig, BW, BD, `rotateX(-90deg) translateZ(${BH / 2}px)`, 'rgb(14,14,16)', fill);
   const F = face(rig, BW, BH, `translateZ(${BD / 2}px)`, 'linear-gradient(180deg,rgb(31,32,36),rgb(11,11,13))', fill);
   F.style.boxShadow = 'inset 0 0 0 2px rgb(64,65,70)';
-  const order = ['01 Wave Rise', '02 Wave Out', '03 Wave Drop', '04 Left Rise', '05 Random Rise', '06 Rise Words', '07 Drop In', '08 Drop Inside', '09 Drop Outside', '10 Drop Words', '11 Blur Right', '12 Left Blur', '13 Type Left', '14 Type Right', '15 Echo Reveal', '16 Punch Pop', '17 Soft Pop', '20 Snake Text', '21 Domino Rise', '26 Slide Up', '27 Slide Down', '28 Slide Left', '29 Slide Right', '0.1 First', '0.2 Second', '0.3 Third', '0.4 Fourth', '0.5 Fifth', '0.6 Sixth', '0.7 Seventh', '0.8 Eighth', '0.9 Last'];
-  order.forEach((n, i) => {
-    const cx = BW / 2 + (i < 16 ? -166 : 166), cy = 113.5 + 50 * (i % 16);
-    const c = el('div', '', { position: 'absolute', left: cx - 150 + 'px', top: cy - 21.5 + 'px', width: '298px', height: '41px', border: '1px solid #2a2a2d', borderRadius: '6px', background: '#242426', boxSizing: 'content-box' });
-    const im = el('img', '', { position: 'absolute', left: '1px', top: '1px', width: '70px', height: '39px', borderRadius: '4.5px', objectFit: 'cover' }); im.src = 'assets/presets/' + n + '.png'; im.alt = ''; c.appendChild(im);
-    const t = el('span', '', { position: 'absolute', left: '83px', top: 0, lineHeight: '41px', font: `500 15.5px ${SYS}`, color: '#cecdd2', whiteSpace: 'nowrap' }); t.textContent = n; c.appendChild(t);
-    F.appendChild(c);
-  });
+  // preview window: the four apps in a square; on hover / tap the demo plays over it
+  const win = el('div', '', { position: 'absolute', left: '34px', top: '84px', width: '632px', height: '436px', borderRadius: '8px', background: 'linear-gradient(180deg,rgb(24,24,27),rgb(16,16,18))', boxShadow: '0 0 0 2px #2c2d31' });
+  APPS.forEach((a, i) => { const im = el('img', '', { position: 'absolute', left: 316 - 180 + (i % 2) * 192 + 'px', top: 218 - 180 + (i >> 1) * 192 + 'px', width: '168px', height: '168px' }); im.src = 'assets/apps/big/' + a + '.png'; im.alt = ''; win.appendChild(im); });
+  F.appendChild(win);
   const scr = el('div', 'screen'); const vid = el('video'); Object.assign(vid, { muted: true, loop: true, playsInline: true, preload: 'none' }); vid.src = 'assets/demo-v7.mp4'; scr.appendChild(vid); F.appendChild(scr);
-  F.appendChild(el('div', 'shade', { background: 'linear-gradient(180deg,transparent 30%,rgba(8,8,10,.8) 52%,rgba(8,8,10,.8))' }));
+  F.appendChild(el('div', 'shade', { background: 'linear-gradient(180deg,transparent 58%,rgba(8,8,10,.55) 78%,rgba(8,8,10,.8))' }));
   const s1 = svgIn(F, BW, BH);
   s1.appendChild(sv('text', { x: 34, y: 52, 'font-family': SYS, 'font-weight': 600, 'font-size': 24, fill: 'rgb(150,150,156)' }, 'Titles'));
   s1.appendChild(sv('text', { x: BW - 34, y: 52, 'text-anchor': 'end', 'font-family': SYS, 'font-weight': 700, 'font-size': 22, fill: 'rgb(110,110,116)' }, 'TYPE/01'));
   s1.appendChild(sv('line', { x1: 34, y1: 66, x2: BW - 34, y2: 66, stroke: 'rgb(55,55,60)', 'stroke-width': 2 }));
-  const tt = sv('text', { x: 44, y: 610, 'font-family': SYS, 'font-weight': 900, fill: '#fff', 'letter-spacing': -3 }, 'Type/01'); s1.appendChild(tt); fit(tt, BW - 88, 170);
-  const st = sv('text', { x: 46, y: 690, 'font-family': SYS, 'font-weight': 900, fill: 'rgb(255,150,40)', 'letter-spacing': 3 }, 'TEXT ANIMATION PACK'); s1.appendChild(st); fit(st, BW - 92, 60);
-  APPS.forEach((a, i) => s1.appendChild(sv('image', { href: 'assets/apps/' + a + '.png', x: 44 + i * 80, y: 768, width: 64, height: 64 })));
+  const tt = sv('text', { x: 44, y: 718, 'font-family': SYS, 'font-weight': 900, fill: '#fff', 'letter-spacing': -3 }, 'Type/01'); s1.appendChild(tt); fit(tt, BW - 88, 170);
+  const st = sv('text', { x: 46, y: 800, 'font-family': SYS, 'font-weight': 900, fill: 'rgb(255,150,40)', 'letter-spacing': 3 }, 'TEXT ANIMATION PACK'); s1.appendChild(st); fit(st, BW - 92, 60);
   F.appendChild(el('div', 'shade', { background: 'linear-gradient(118deg,rgba(255,255,255,.09) 0%,rgba(255,255,255,.025) 22%,transparent 46%)' }));
   const L = face(rig, BD, BH, `rotateY(-90deg) translateZ(${BW / 2}px)`, 'linear-gradient(180deg,rgb(24,24,27),rgb(9,9,11))', fill);
   L.style.boxShadow = 'inset 0 0 0 2px rgb(56,57,62)';
