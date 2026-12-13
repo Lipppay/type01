@@ -179,7 +179,10 @@ function buildType01() {
   s1.appendChild(sv('text', { x: 34, y: 52, 'font-family': SYS, 'font-weight': 600, 'font-size': 24, fill: 'rgb(150,150,156)' }, 'Titles'));
   s1.appendChild(sv('text', { x: BW - 34, y: 52, 'text-anchor': 'end', 'font-family': SYS, 'font-weight': 700, 'font-size': 22, fill: 'rgb(110,110,116)' }, 'TYPE/01'));
   s1.appendChild(sv('line', { x1: 34, y1: 66, x2: BW - 34, y2: 66, stroke: 'rgb(55,55,60)', 'stroke-width': 2 }));
-  const tt = sv('text', { x: 44, y: 790, 'font-family': SYS, 'font-weight': 900, fill: '#fff', 'letter-spacing': -3 }, 'Type/01'); s1.appendChild(tt); fit(tt, BW - 88, 170);
+  const tt = sv('text', { x: 44, y: 718, 'font-family': SYS, 'font-weight': 900, fill: '#fff', 'letter-spacing': -3 }, 'Type/01'); s1.appendChild(tt); fit(tt, BW - 88, 170);
+  // orange line: a little narrower than the title and centred under it
+  const st = sv('text', { y: 800, 'font-family': SYS, 'font-weight': 900, fill: 'rgb(255,150,40)', 'letter-spacing': 3 }, 'TEXT ANIMATION PACK'); s1.appendChild(st);
+  const tw = tt.getComputedTextLength() + 3; fit(st, tw * .86, 60, 1); const sw = st.getComputedTextLength() - 3; st.setAttribute('x', 44 + (tw - sw) / 2);
   F.appendChild(el('div', 'shade', { background: 'linear-gradient(118deg,rgba(255,255,255,.09) 0%,rgba(255,255,255,.025) 22%,transparent 46%)' }));
   const L = face(rig, BD, BH, `rotateY(-90deg) translateZ(${BW / 2}px)`, 'linear-gradient(180deg,rgb(24,24,27),rgb(9,9,11))', fill);
   L.style.boxShadow = 'inset 0 0 0 2px rgb(56,57,62)';
