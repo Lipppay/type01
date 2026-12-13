@@ -4,6 +4,7 @@
 <meta property="og:title" content="lipayshop"><meta property="og:description" content="Пресеты, эффекты и курс по DaVinci Resolve от Lipay."><meta property="og:image" content="https://lipayshop.com/assets/basket-white.jpg"><meta property="og:url" content="https://lipayshop.com/">
 <meta name="description" content="lipayshop — пресеты, эффекты и курс по DaVinci Resolve от Lipay.">
 <style>
+@font-face{font-family:T01Script;src:url(assets/fonts/PinyonScript.woff2) format('woff2');font-display:block}
 :root{--ink:#0b0b0b;--muted:#7a7c84;--line:#0000001a;--lime:#cfff4c;--bg:#fff;--sys:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;font-family:var(--sys)}
 *{box-sizing:border-box}html,body{margin:0;height:100%}body{background:var(--bg);color:var(--ink);overflow:hidden}
 a{color:inherit;text-decoration:none}button{font:inherit;background:none;border:0;padding:0;cursor:pointer}
@@ -180,9 +181,18 @@ function buildType01() {
   s1.appendChild(sv('text', { x: BW - 34, y: 52, 'text-anchor': 'end', 'font-family': SYS, 'font-weight': 700, 'font-size': 22, fill: 'rgb(110,110,116)' }, 'TYPE/01'));
   s1.appendChild(sv('line', { x1: 34, y1: 66, x2: BW - 34, y2: 66, stroke: 'rgb(55,55,60)', 'stroke-width': 2 }));
   const tt = sv('text', { x: 44, y: 718, 'font-family': SYS, 'font-weight': 900, fill: '#fff', 'letter-spacing': -3 }, 'Type/01'); s1.appendChild(tt); fit(tt, BW - 88, 170);
-  // orange line: a little narrower than the title and centred under it
-  const st = sv('text', { y: 800, 'font-family': SYS, 'font-weight': 900, fill: 'rgb(255,150,40)', 'letter-spacing': 3 }, 'TEXT ANIMATION PACK'); s1.appendChild(st);
-  const tw = tt.getComputedTextLength() + 3; fit(st, tw * .86, 60, 1); const sw = st.getComputedTextLength() - 3; st.setAttribute('x', 44 + (tw - sw) / 2);
+  // orange line: script, a little narrower than the title, its ink centred under the title's ink
+  const st = sv('text', { y: 805, 'font-family': "T01Script, 'Snell Roundhand', cursive", fill: 'rgb(255,150,40)' }, 'Text Animation Pack'); s1.appendChild(st);
+  const placeSt = () => {
+    fit(st, tt.getComputedTextLength() * .8, 90, 1);
+    const c = document.createElement('canvas').getContext('2d');
+    c.font = `900 ${tt.getAttribute('font-size')}px ${SYS}`; c.letterSpacing = '-3px';
+    const a = c.measureText('Type/01'), mid = 44 + (a.actualBoundingBoxRight - a.actualBoundingBoxLeft) / 2;
+    c.font = `${st.getAttribute('font-size')}px T01Script`; c.letterSpacing = '0px';
+    const b = c.measureText('Text Animation Pack');
+    st.setAttribute('x', mid - (b.actualBoundingBoxRight - b.actualBoundingBoxLeft) / 2);
+  };
+  placeSt(); document.fonts.load('60px T01Script').then(placeSt, () => {});
   F.appendChild(el('div', 'shade', { background: 'linear-gradient(118deg,rgba(255,255,255,.09) 0%,rgba(255,255,255,.025) 22%,transparent 46%)' }));
   const L = face(rig, BD, BH, `rotateY(-90deg) translateZ(${BW / 2}px)`, 'linear-gradient(180deg,rgb(24,24,27),rgb(9,9,11))', fill);
   L.style.boxShadow = 'inset 0 0 0 2px rgb(56,57,62)';
