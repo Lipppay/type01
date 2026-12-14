@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#090a0c">
+<title>Type/01 — пак текстовых анимаций</title>
+<link rel="stylesheet" href="../shop.css">
+<style>
+:root{color-scheme:dark;--bg:#090a0c;--card:#121318;--ink:#f4f3ec;--muted:#8d8f97;--line:#ffffff1c;--accent:#cfff4c;--vio:#7b4dff;
+  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue',Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;padding-bottom:96px}
+a{color:inherit;text-decoration:none}
+.w{width:calc(100% - 40px);max-width:560px;margin-inline:auto}
+header{display:flex;align-items:center;justify-content:space-between;height:72px;border-bottom:1px solid var(--line)}
+header .logo.shop-logo{font-size:24px}
+.lbl{font-size:11px;letter-spacing:.16em;font-weight:600;color:#abacb0;text-transform:uppercase;margin:0}
+.lbl i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:9px;vertical-align:1px}
+section{padding:56px 0 0}
+h1{font-size:clamp(40px,11vw,58px);line-height:.98;letter-spacing:-.055em;font-weight:850;margin:18px 0 0}
+h1 em{font-style:normal;color:var(--accent)}
+h2{font-size:clamp(32px,8.6vw,44px);line-height:1;letter-spacing:-.05em;font-weight:850;margin:14px 0 0}
+p.lead{font-size:18px;line-height:1.45;color:#c4c5cb;margin:16px 0 0}
+p.lead b{color:var(--ink);font-weight:650}
+.media{margin-top:26px;border-radius:26px;overflow:hidden;border:1px solid var(--line);background:#000;position:relative}
+.media video,.media img{display:block;width:100%;height:auto}
+.hero-v{width:min(100%,calc(66svh*9/16));margin-inline:auto}
+.snd{position:absolute;right:12px;bottom:12px;border:0;border-radius:30px;padding:10px 15px;background:#000a;color:#fff;font:600 13px inherit;font-family:inherit;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);cursor:pointer}
+.btn{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:22px;padding:20px 24px;border-radius:999px;background:var(--accent);color:#0b0b0b;font-size:18px;font-weight:750;letter-spacing:-.01em}
+.btn small{font-weight:600;opacity:.7;font-size:15px}
+.pc{display:flex;gap:12px;align-items:flex-start;margin-top:16px;font-size:14px;line-height:1.45;color:#b9bbc2}
+.pc b{color:var(--ink);font-weight:600}
+.pc .m{flex:none;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#090a0c;display:grid;place-items:center;font-weight:800;font-size:15px}
+.quote{margin-top:22px;padding:22px 22px 22px 24px;border-radius:22px;background:var(--card);border:1px solid var(--line);font-size:18px;line-height:1.5;color:#d6d7dc}
+.quote b{color:var(--ink)}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.vs div{padding:18px;border-radius:20px;border:1px solid var(--line);background:var(--card)}
+.vs span{display:block;font-size:12px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;font-weight:600}
+.vs strong{display:block;font-size:30px;letter-spacing:-.04em;margin-top:8px;font-weight:800}
+.vs .now{border-color:#cfff4c55;background:linear-gradient(#cfff4c14,#cfff4c05)}
+.vs .now strong{color:var(--accent)}
+.steps{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:12px}
+.steps li{display:flex;gap:16px;align-items:flex-start;padding:18px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.steps .n{flex:none;width:38px;height:38px;border-radius:12px;background:var(--vio);display:grid;place-items:center;font-weight:800;font-size:18px}
+.steps h3{margin:2px 0 0;font-size:19px;letter-spacing:-.02em}
+.steps p{margin:4px 0 0;color:var(--muted);font-size:15px;line-height:1.4}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.stats div{padding:18px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.stats strong{display:block;font-size:44px;letter-spacing:-.05em;line-height:1;font-weight:850}
+.stats span{display:block;margin-top:8px;color:#c4c5cb;font-size:15px;line-height:1.35}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tags span{padding:9px 14px;border-radius:30px;border:1px solid var(--line);font-size:14px;color:#d6d7dc}
+.apps{display:grid;gap:10px;margin-top:22px}
+.app{display:flex;align-items:center;gap:16px;padding:14px 18px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.app img{width:44px;height:44px;border-radius:10px;flex:none}
+.app strong{display:block;font-size:17px;letter-spacing:-.01em}
+.app small{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.offer{margin-top:22px;padding:24px;border-radius:28px;background:radial-gradient(500px 260px at 100% 0%,#7b4dff33,transparent 70%),var(--card);border:1px solid var(--line)}
+.offer ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.offer li{display:flex;gap:12px;font-size:16px;line-height:1.4;color:#d6d7dc}
+.offer li:before{content:"✓";color:var(--accent);font-weight:800;flex:none}
+.price{display:flex;align-items:baseline;gap:12px;margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.price strong{font-size:48px;letter-spacing:-.05em;font-weight:850;line-height:1}
+.price span{color:var(--muted);font-size:15px}
+.old-price{color:var(--muted);font-weight:600;font-size:.6em;margin-right:6px}
+.pay{display:grid;gap:10px;margin-top:18px}
+.pay a{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:20px;border:1px solid var(--line);background:#ffffff06}
+.pay a:first-child{background:var(--accent);color:#0b0b0b;border-color:transparent}
+.pay .i{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:18px;background:#0000001a}
+.pay a:not(:first-child) .i{background:#ffffff12}
+.pay strong{display:block;font-size:17px}
+.pay small{display:block;font-size:14px;opacity:.7;margin-top:2px}
+.pay .arr{margin-left:auto;font-size:20px}
+.note{margin-top:14px;font-size:14px;line-height:1.45;color:var(--muted)}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+details:first-of-type{margin-top:14px;border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;font-size:17px;font-weight:650;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--muted);font-weight:400;font-size:22px;line-height:1}
+details[open] summary:after{content:"−"}
+details p{margin:10px 0 0;color:#c4c5cb;font-size:16px;line-height:1.5}
+footer{margin-top:64px;padding:26px 0 30px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:13px;color:var(--muted)}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:9;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#090a0cf0 30%);transition:transform .35s ease,opacity .35s}
+.bar a{display:flex;align-items:center;justify-content:space-between;max-width:560px;margin:0 auto;padding:17px 22px;border-radius:999px;background:var(--accent);color:#0b0b0b;font-weight:750;font-size:17px;box-shadow:0 10px 40px #000a}
+.bar.hide{transform:translateY(110%);opacity:0}
+.sale-bar{background:var(--accent);color:#0b0b0b;font-size:12px;font-weight:700;letter-spacing:.06em}
+.sale-bar .wrap{width:calc(100% - 40px);max-width:560px;margin:0 auto;display:flex;justify-content:space-between;gap:10px;padding:10px 0}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+</style></head><body>
+
+<header class="w"><a class="logo shop-logo" href="../">lipayshop<sup>®</sup></a><a class="lbl" href="#buy">Забрать пак ↓</a></header>
+
+<main class="w">
+<!-- 1 · крючок -->
+<section style="padding-top:34px">
+  <p class="lbl"><i></i>Ты просил — держи</p>
+  <h1>Хватит терять время на&nbsp;<em>текст!</em></h1>
+  <p class="lead"><b>Перетащил на таймлайн — и всё готово.</b></p>
+  <div class="media hero-v"><video id="promo" src="../assets/pak/promo.mp4" poster="../assets/pak/promo.jpg" autoplay muted loop playsinline preload="metadata"></video><button class="snd" id="snd" type="button">🔇 Включить звук</button></div>
+  <p class="pc"><span class="m">!</span><span><b>Работает на компьютере — Mac и Windows.</b> Купить можно прямо с телефона, а установить — на компе.</span></p>
+</section>
+
+<!-- 3 · что внутри -->
+<section class="rv">
+  <p class="lbl"><i></i>Что внутри</p>
+  <h2>32 анимации</h2>
+  <div class="media"><video data-lazy src="../assets/pak/presets.mp4" poster="../assets/pak/presets.jpg" muted loop playsinline preload="none"></video></div>
+</section>
+
+<!-- 5 · настройка -->
+<section class="rv">
+  <p class="lbl"><i></i>Под тебя</p>
+  <h2>Можно менять всё</h2>
+  <p class="lead">Текст, шрифт, размер, цвет и тень. Включаешь градиент — и текст выглядит премиально. А в DaVinci есть ещё и 3D‑заливка.</p>
+  <div class="media"><video data-lazy src="../assets/pak/settings.mp4" poster="../assets/pak/settings.jpg" muted loop playsinline preload="none"></video></div>
+</section>
+
+<!-- 7 · программы -->
+<section class="rv">
+  <p class="lbl"><i></i>Программы</p>
+  <h2>Работает в 4&nbsp;программах</h2>
+  <div class="apps">
+    <div class="app"><img src="../assets/apps/davinci.png" alt=""><div><strong>DaVinci Resolve</strong><small>Файл .drfx — установка в один клик</small></div></div>
+    <div class="app"><img src="../assets/apps/premiere.png" alt=""><div><strong>Premiere Pro</strong><small>Шаблоны .mogrt + установщик</small></div></div>
+    <div class="app"><img src="../assets/apps/aftereffects.png" alt=""><div><strong>After Effects</strong><small>Проекты .aep и шаблоны .mogrt</small></div></div>
+    <div class="app"><img src="../assets/apps/capcut.png" alt=""><div><strong>CapCut для компьютера</strong><small>Пресеты + установщик</small></div></div>
+  </div>
+  <p class="pc"><span class="m">!</span><span><b>Только для компьютера — Mac и Windows.</b> В мобильном приложении пресеты не работают.</span></p>
+</section>
+
+<!-- 6 · круговые -->
+<section class="rv">
+  <p class="lbl"><i></i>Уникальные анимации</p>
+  <h2>+ 9 круговых анимаций</h2>
+  <p class="lead">Слова облетают объект по кругу. Анимация с двойным цветом.</p>
+  <div class="media"><video data-lazy src="../assets/pak/circle.mp4" poster="../assets/pak/circle.jpg" muted loop playsinline preload="none"></video></div>
+</section>
+
+<!-- 8 · покупка -->
+<section class="rv" id="buy">
+  <p class="lbl"><i></i>Забрать пак</p>
+  <h2>Хватит терять время — забирай</h2>
+  <div class="offer">
+    <ul>
+      <li>32 анимации: 23 текстовые + 9 круговых</li>
+      <li>Версии для DaVinci, Premiere, After Effects и CapCut</li>
+      <li>PDF‑инструкция по установке для каждой программы</li>
+      <li>Ссылка на скачивание — на почту сразу после оплаты</li>
+    </ul>
+    <div class="price"><strong data-price="rub">1500 ₽</strong><span>разовая оплата</span></div>
+    <div class="pay">
+      <a data-sale-href="rub" href="https://auth.robokassa.ru/merchant/Invoice/chwxfyr2sUujWJAMaW-tfQ" target="_blank" rel="noopener"><span class="i">₽</span><span><strong>Российская карта</strong><small>Оплата в рублях · <span data-price="rub">1500 ₽</span></small></span><span class="arr">↗</span></a>
+      <a href="https://payhip.com/b/n8yK3" target="_blank" rel="noopener"><span class="i">$</span><span><strong>Зарубежная карта</strong><small>USD / EUR · <span data-price="usd">$18</span><span data-sale-note hidden></span></small></span><span class="arr">↗</span></a>
+    </div>
+    <p class="note">В форме оплаты укажи почту, к которой есть доступ, — туда придёт ссылка на пак. Письма нет — проверь «Спам».</p>
+  </div>
+</section>
+
+<!-- 9 · вопросы -->
+<section class="rv">
+  <p class="lbl"><i></i>Вопросы</p>
+  <h2>Коротко о&nbsp;главном</h2>
+  <details><summary>Как пользоваться?</summary><ol class="steps" style="margin-top:14px">
+    <li><span class="n">1</span><div><h3>Установи пак</h3><p>Двойной клик по файлу‑установщику. Для каждой программы — PDF‑инструкция.</p></div></li>
+    <li><span class="n">2</span><div><h3>Перетащи пресет</h3><p>На дорожку над своим видео.</p></div></li>
+    <li><span class="n">3</span><div><h3>Впиши свой текст</h3><p>Анимация уже настроена, шрифт уже стоит.</p></div></li>
+  </ol></details>
+  <details><summary>Работает на телефоне?</summary><p>Нет. Пресеты работают только в программах на компьютере — Mac и Windows. В мобильном CapCut они не открываются. Оплатить можно с телефона, а скачать и установить — на компьютере.</p></details>
+  <details><summary>Нужен опыт в монтаже?</summary><p>Нет. Установка — двойной клик, дальше перетаскиваешь пресет на таймлайн и пишешь свой текст. Шрифт и анимация уже настроены.</p></details>
+  <details><summary>Как я получу пак?</summary><p>Сразу после оплаты на почту, указанную в форме, придёт письмо со ссылкой на скачивание.</p></details>
+  <details><summary>Какой программой пользоваться?</summary><p>Любой из четырёх: DaVinci Resolve, Premiere Pro, After Effects или CapCut для компьютера. В паке версии для всех — выбираешь свою.</p></details>
+  <details><summary>Остались вопросы?</summary><p>Пиши мне в директ — <a href="https://www.instagram.com/lipppay/" target="_blank" rel="noopener" style="color:var(--accent)">@lipppay</a>.</p></details>
+</section>
+</main>
+
+<footer class="w"><a class="logo shop-logo" href="../">lipayshop<sup>®</sup></a><a href="../oferta/">Публичная оферта</a></footer>
+
+<div class="bar" id="bar"><a href="#buy"><span>Забрать пак</span><span><span data-price="rub">1500 ₽</span> →</span></a></div>
+
+<script>
+// звук промо
+const v=document.getElementById('promo'),b=document.getElementById('snd');
+b.addEventListener('click',()=>{v.muted=!v.muted;if(!v.muted){v.currentTime=0;v.play()}b.textContent=v.muted?'🔇 Включить звук':'🔊 Звук включён'});
+// ленивые видео и появление блоков
+const io=new IntersectionObserver(es=>es.forEach(e=>{const t=e.target;
+  if(t.tagName==='VIDEO'){if(e.isIntersecting){if(t.preload==='none'){t.preload='auto';t.load()}t.play().catch(()=>{})}else t.pause();return}
+  if(e.isIntersecting){t.classList.add('in');io.unobserve(t)}}),{threshold:.15});
+document.querySelectorAll('video[data-lazy],.rv').forEach(el=>io.observe(el));
+// нижняя кнопка прячется у блока оплаты
+const bar=document.getElementById('bar'),buy=document.getElementById('buy');
+new IntersectionObserver(([e])=>bar.classList.toggle('hide',e.isIntersecting),{threshold:0}).observe(buy);
+</script>
+<script src="../sale.js"></script>
+</body></html>
