@@ -7,3 +7,13 @@ footer .logo.shop-logo{font-size:24px}
 .app-icon{width:40px;height:40px;border-radius:9px;flex:none}.apps-sub{color:var(--muted);font-size:13px;line-height:1.6;margin:44px 0 -26px}.inside .file-row+.file-row{margin-top:12px}.pc-only{font-size:13px;line-height:1.6;color:#b9bbc2;margin:22px 0 0}.pc-only span{color:var(--accent);margin-right:6px}.hero-bottom .pc-only{margin:0;max-width:560px;text-align:right;font-size:13px;color:#b9bbc2}@media(max-width:700px){.hero-bottom .pc-only{text-align:left;font-size:12px}.apps-sub{margin:30px 0 -18px}}
 
 .hero-bottom .pc-only{display:flex;align-items:center;gap:16px;margin:0;max-width:640px;text-align:left;font-size:22px;line-height:1.35;color:#b9bbc2}.hero-bottom .pc-only span{margin:0;color:inherit}.hero-bottom .pc-only b{color:var(--ink);font-weight:600}.hero-bottom .pc-only .pc-mark{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--accent);color:#090a0c;font-size:24px;font-weight:800;line-height:1}@media(max-width:700px){.hero-bottom .pc-only{font-size:18px;gap:12px;align-items:flex-start}.hero-bottom .pc-only .pc-mark{width:32px;height:32px;font-size:20px}}
+
+/* Type/01: блоки как в воронке /pak/ — текст слева, видео/список справа */
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;border-top:1px solid var(--line);padding-block:70px}
+.feat .section-heading h2{margin-top:24px}
+.feat-text{color:#aaaeb5;font-size:16px;line-height:1.6;margin:22px 0 0;max-width:460px}
+.feat-media{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#000}
+.feat-media video{display:block;width:100%;height:auto}
+.feat-side .file-row{margin-top:12px}.feat-side .file-row:first-child{margin-top:0}
+.feat-num{flex:none;width:40px;height:40px;border-radius:10px;background:var(--accent);color:#171b0c;display:grid;place-items:center;font-weight:700;font-size:16px}
+@media(max-width:700px){.feat{grid-template-columns:1fr;gap:28px;padding-block:44px}.feat-text{font-size:14px}}
