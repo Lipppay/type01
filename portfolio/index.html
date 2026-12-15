@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#090a0c">
+<title>Daniil Lipay — Video editor & AI creator</title>
+<style>
+:root{color-scheme:dark;--bg:#090a0c;--card:#121318;--ink:#f4f3ec;--mut:#8d8f97;--line:#ffffff1c;--acc:#cfff4c;
+  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue',Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.w{width:calc(100% - 48px);max-width:1120px;margin-inline:auto}
+header{position:sticky;top:0;z-index:20;background:#090a0cd9;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header .w{height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-weight:800;font-size:19px;letter-spacing:-.03em}
+nav{display:flex;align-items:center;gap:26px;font-size:14px;color:#c4c5cb}
+nav a:hover{color:#fff}
+.lang{display:flex;border:1px solid var(--line);border-radius:30px;padding:3px}
+.lang button{background:none;border:0;color:var(--mut);font:600 12px inherit;font-family:inherit;padding:7px 12px;border-radius:30px;cursor:pointer;letter-spacing:.06em}
+.lang button.on{background:var(--acc);color:#0b0b0b}
+.lbl{font-size:11px;letter-spacing:.16em;font-weight:600;color:#abacb0;text-transform:uppercase;margin:0}
+.lbl i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--acc);margin-right:9px;vertical-align:1px}
+h1{font-size:clamp(44px,8vw,96px);line-height:.98;letter-spacing:-.06em;font-weight:850;margin:20px 0 0;max-width:900px}
+h1 em{font-style:normal;color:var(--acc)}
+h2{font-size:clamp(32px,4.6vw,56px);line-height:1.02;letter-spacing:-.05em;font-weight:800;margin:16px 0 0}
+.lead{font-size:clamp(17px,2vw,21px);line-height:1.5;color:#c4c5cb;margin:22px 0 0;max-width:640px}
+section{padding:88px 0 0}
+.hero{padding-top:64px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:16px 26px;border-radius:999px;font-weight:700;font-size:15px}
+.btn.p{background:var(--acc);color:#0b0b0b}.btn.p:hover{background:#ddff89}
+.btn.s{border:1px solid var(--line)}.btn.s:hover{border-color:var(--acc)}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:56px;max-width:820px}
+.nums div{padding:22px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.nums strong{display:block;font-size:clamp(30px,4vw,46px);letter-spacing:-.05em;font-weight:850;line-height:1}
+.nums span{display:block;margin-top:10px;color:#a9abb2;font-size:14px;line-height:1.35}
+.grid{display:grid;gap:18px;margin-top:36px}
+.g2{grid-template-columns:repeat(2,minmax(0,360px));justify-content:start;column-gap:24px;align-items:start}.g2.fx{grid-template-columns:360px 1fr}.g2.e3{grid-template-columns:repeat(3,minmax(0,360px))}.g3v{grid-template-columns:repeat(3,minmax(0,360px));justify-content:start;column-gap:24px;align-items:start}.g3{grid-template-columns:repeat(3,1fr)}
+.card{position:relative}
+.vid{position:relative;border-radius:22px;overflow:hidden;background:#000;border:1px solid var(--line)}
+.vid video{display:block;width:100%;height:auto}
+.vid{cursor:zoom-in}
+.vid:after{content:'⤢';position:absolute;left:10px;bottom:10px;width:34px;height:34px;border-radius:50%;background:#000a;display:grid;place-items:center;font-size:16px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);pointer-events:none}
+.lb{position:fixed;inset:0;z-index:50;background:#000e;display:none;align-items:center;justify-content:center;padding:24px}
+.lb.on{display:flex}
+.lb video{max-width:100%;max-height:calc(100vh - 48px);border-radius:16px;background:#000;outline:none}
+.lb button{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:0;background:#ffffff22;color:#fff;font-size:22px;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.snd{position:absolute;right:10px;bottom:10px;border:0;border-radius:30px;padding:8px 13px;background:#000a;color:#fff;font:600 12px inherit;font-family:inherit;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);cursor:pointer}
+.cap{margin-top:12px}.cap b{display:block;font-size:16px;letter-spacing:-.01em}
+.cap span.cs{margin-top:0}
+.cap span{display:block;margin-top:4px;color:var(--mut);font-size:14px;line-height:1.4}
+.wide{grid-column:1/-1}
+.stack{display:grid;gap:24px;min-width:0}
+.g2h{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;align-items:start}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:36px;align-items:start}
+.two img{width:100%;height:auto;display:block;border-radius:22px;border:1px solid var(--line)}
+.stat{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat div{padding:20px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.stat strong{display:block;font-size:34px;letter-spacing:-.05em;font-weight:850}
+.stat span{display:block;margin-top:6px;color:#a9abb2;font-size:14px}
+.stat div.big{grid-column:1/-1}
+.note{color:#b9bbc2;font-size:15px;line-height:1.55;margin-top:18px}
+.srv{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:36px}
+.srv div{padding:24px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.srv h3{margin:0;font-size:19px;letter-spacing:-.02em}
+.srv p{margin:8px 0 0;color:#a9abb2;font-size:15px;line-height:1.5}
+.contact{margin-top:36px;padding:36px;border-radius:28px;background:radial-gradient(600px 300px at 100% 0%,#cfff4c1f,transparent 70%),var(--card);border:1px solid var(--line)}
+.contact a.mail{font-size:clamp(20px,5.6vw,48px);font-weight:800;letter-spacing:-.04em;overflow-wrap:anywhere}
+.contact a.mail:hover{color:var(--acc)}
+.contact p{color:#b9bbc2;margin:14px 0 0;font-size:16px;line-height:1.5}
+footer{margin-top:80px;padding:26px 0 36px;border-top:1px solid var(--line);color:var(--mut);font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+@media(max-width:860px){
+  nav a.n{display:none}
+  .nums{grid-template-columns:repeat(2,1fr)}
+  .nums div:first-child{grid-column:1/-1}
+  .g2,.g2.fx,.g2.e3,.g2h,.g3,.g3v,.two,.srv{grid-template-columns:1fr}
+  /* автомобили и эксперты: лента, листается вбок */
+  .g2,.g3v{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;margin-inline:-24px;padding:0 24px 6px;scroll-padding-left:24px;scrollbar-width:none}
+  .g2::-webkit-scrollbar,.g3v::-webkit-scrollbar{display:none}
+  .g2 .card{flex:0 0 58%;max-width:300px;scroll-snap-align:start;width:auto}
+  .g3v .card{flex:0 0 44%;max-width:230px;scroll-snap-align:start;width:auto}
+  .g2 .card:last-child,.g3v .card:last-child{margin-right:24px}
+  .g3v .snd{right:6px;bottom:6px;padding:6px 9px;font-size:11px}
+  .g3v .vid:after{width:28px;height:28px;left:6px;bottom:6px;font-size:13px}
+  .g3v .cap b{font-size:14px}.g3v .cap span{font-size:12px}
+  /* сложные эффекты: видео друг под другом, на всю ширину */
+  .g2h .card{max-width:none;width:100%}
+  .g2 .card.wide{max-width:none}
+  section{padding-top:64px}
+}
+</style></head><body>
+
+<header><div class="w"><a class="brand" href="#top">Daniil Lipay</a>
+  <nav><a class="n" href="#work" data-i="nWork">Work</a><a class="n" href="#results" data-i="nRes">Results</a><a class="n" href="#contact" data-i="nCon">Contact</a>
+  <div class="lang"><button data-l="en" class="on">EN</button><button data-l="ru">RU</button></div></nav></div></header>
+
+<main class="w" id="top">
+<!-- hero -->
+<section class="hero">
+  <p class="lbl"><i></i><span data-i="role">Video editor · AI creator</span></p>
+  <h1 data-i="h1">Production for brands &amp; <em>experts.</em></h1>
+  <p class="lead" data-i="lead">Editing, motion graphics and AI-assisted production for brands and experts. I make Reels that get watched, saved and shared.</p>
+  <div class="cta"><a class="btn p" href="#contact" data-i="ctaC">Get in touch ↓</a><a class="btn s" href="#work" data-i="ctaW">See the work</a></div>
+  <div class="nums">
+    <div><strong>236K</strong><span data-i="n1">Instagram views in the last 30 days</span></div>
+    <div><strong>126K</strong><span data-i="n2">views on the best Reel</span></div>
+    <div><strong>2.8K</strong><span data-i="n3">saves on a single Reel</span></div>
+  </div>
+</section>
+
+<!-- commercial -->
+<section id="work" class="rv">
+  <p class="lbl"><i></i><span data-i="s1l">Commercial</span></p>
+  <h2 data-i="s1h">Automotive &amp; detailing</h2>
+  <p class="lead" data-i="s1p">Vertical ads for car studios: clean cuts, rhythm and colour that make the car the hero.</p>
+  <div class="grid g3v">
+    <div class="card"><div class="vid"><video data-lazy src="../assets/portfolio/porsche.mp4" poster="../assets/portfolio/porsche.jpg" muted loop playsinline preload="none"></video><button class="snd" type="button">🔇</button></div><div class="cap"><b>Porsche 911</b><span data-i="tagCom">Commercial · 4K vertical</span></div></div>
+    <div class="card"><div class="vid"><video data-lazy src="../assets/portfolio/bmw.mp4" poster="../assets/portfolio/bmw.jpg" muted loop playsinline preload="none"></video><button class="snd" type="button">🔇</button></div><div class="cap"><b>BMW X6</b><span data-i="tagCom">Commercial · 4K vertical</span></div></div>
+    <div class="card"><div class="vid"><video data-lazy src="../assets/portfolio/lambo.mp4" poster="../assets/portfolio/lambo.jpg" muted loop playsinline preload="none"></video><button class="snd" type="button">🔇</button></div><div class="cap"><b>Lamborghini</b><span data-i="tagCom">Commercial · 4K vertical</span></div></div>
+  </div>
+</section>
+
+<!-- dynamic -->
+<section class="rv">
+  <p class="lbl"><i></i><span data-i="s2l">Dynamic edits</span></p>
+  <h2 data-i="s2h">Complex effects &amp; cinematic</h2>
+  <p class="lead" data-i="s2p">Heavy compositing, speed ramps and sound-driven cuts, plus cinematic pieces.</p>
+  <div class="grid g2h">
+      <div class="card"><div class="vid"><video data-lazy src="../assets/portfolio/macro.mp4" poster="../assets/portfolio/macro.jpg" muted loop playsinline preload="none"></video><button class="snd" type="button">🔇</button></div><div class="cap"><b data-i="macroT">Macro lens</b><span data-i="tagCin">Cinematic · 4K</span></div></div>
+      <div class="card"><div class="vid"><video data-lazy src="../assets/portfolio/juzz.mp4" poster="../assets/portfolio/juzz.jpg" muted loop playsinline preload="none"></video><button class="snd" type="button">🔇</button></div><div class="cap"><b>JUZZ</b><span data-i="tagJuzz">Motion &amp; compositing · 4K</span></div></div>
+  </div>
+</section>
+
+<!-- expert reels -->
+<section class="rv">
+  <p class="lbl"><i></i><span data-i="s3l">Expert content</span></p>
+  <h2 data-i="s3h">Reels for experts</h2>
+  <p class="lead" data-i="s3p">Talking head, B-roll and motion graphics in one story. Full production, including a hybrid pipeline with AI. Videos are in Russian.</p>
+  <div class="grid g2 e3">
+    <div class="card"><div class="vid"><video data-lazy src="../assets/portfolio/skeleton.mp4" poster="../assets/portfolio/skeleton.jpg" muted loop playsinline preload="none"></video><button class="snd" type="button">🔇</button></div><div class="cap"><span class="cs" data-i="expS1">Expert Reels · selling services and products</span></div></div>
+    <div class="card"><div class="vid"><video data-lazy src="../assets/portfolio/best.mp4" poster="../assets/portfolio/best.jpg" muted loop playsinline preload="none"></video><button class="snd" type="button">🔇</button></div><div class="cap"><span class="cs" data-i="expS1">Expert Reels · selling services and products</span></div></div>
+    <div class="card"><div class="vid"><video data-lazy src="../assets/portfolio/glass.mp4" poster="../assets/portfolio/glass.jpg" muted loop playsinline preload="none"></video><button class="snd" type="button">🔇</button></div><div class="cap"><span class="cs" data-i="expS1">Expert Reels · selling services and products</span></div></div>
+  </div>
+</section>
+
+<!-- results -->
+<section id="results" class="rv">
+  <p class="lbl"><i></i><span data-i="s4l">Results</span></p>
+  <h2 data-i="s4h">Content that gets watched and saved</h2>
+  <div class="two">
+    <div><img src="../assets/portfolio/grid.jpg" alt="Instagram profile grid with view counts" loading="lazy"><p class="note" data-i="gridN">Real Reels from my profile, views shown on each.</p></div>
+    <div>
+      <div class="stat">
+        <div class="big"><strong>73.8K</strong><span data-i="st1">views on one educational Reel</span></div>
+        <div><strong>2.8K</strong><span data-i="st2">saves</span></div>
+        <div><strong>758</strong><span data-i="st3">shares in Direct</span></div>
+        <div><strong>1.9K</strong><span data-i="st4">likes</span></div>
+        <div><strong>482</strong><span data-i="st5">comments</span></div>
+      </div>
+      <p class="note" data-i="stN">Saves and shares matter more than likes: viewers keep the video and send it to others.</p>
+    </div>
+  </div>
+</section>
+
+<!-- services -->
+<section class="rv">
+  <p class="lbl"><i></i><span data-i="s6l">What I do</span></p>
+  <h2 data-i="s6h">How we can work together</h2>
+  <div class="srv">
+    <div><h3 data-i="v1h">Reels &amp; short-form editing</h3><p data-i="v1p">Talking head, product reviews, ads. Rhythm, subtitles, sound.</p></div>
+    <div><h3 data-i="v3h">AI video</h3><p data-i="v3p">Videos from your 3D renders or references, AI-assisted production.</p></div>
+    <div><h3 data-i="v4h">Profile management</h3><p data-i="v4p">Content plan, editing, auto-replies in Direct. Paid add-on.</p></div>
+  </div>
+</section>
+
+<!-- contact -->
+<section id="contact" class="rv">
+  <p class="lbl"><i></i><span data-i="s7l">Contact</span></p>
+  <h2 data-i="s7h">Tell me about your project</h2>
+  <div class="contact">
+    <a class="mail" href="mailto:user292016@gmail.com">user292016@gmail.com</a>
+    <p>Instagram — <a href="https://www.instagram.com/lipppay/" target="_blank" rel="noopener" style="color:var(--acc)">@lipppay</a></p>
+    <p data-i="loc">Currently in Tbilisi. Available for on-location shoots and business trips.</p>
+  </div>
+</section>
+</main>
+
+<footer class="w"><span>© Daniil Lipay</span><a href="../">lipayshop.com</a></footer>
+
+<div class="lb" id="lb"><button type="button" aria-label="Close">✕</button><video controls playsinline></video></div>
+
+<script>
+const T={
+ en:{nWork:'Work',nRes:'Results',nCon:'Contact',role:'Video editor · AI creator',h1:'Production for brands &amp; <em>experts.</em>',
+  lead:'Video editing, motion graphics and AI production. I create content that sells.',
+  ctaC:'Get in touch ↓',ctaW:'See the work',n1:'Instagram views in the last 30 days',n2:'views on the best Reel',n3:'saves on a single Reel',n4:'followers, built with short-form video',
+  s1l:'Commercial',s1h:'Automotive &amp; detailing',s1p:'Vertical ads for car studios: clean cuts, rhythm and colour that make the car the hero.',tagCom:'Commercial · 4K vertical',
+  s2l:'Dynamic edits',s2h:'Complex effects &amp; cinematic',s2p:'Heavy compositing, speed ramps and sound-driven cuts, plus cinematic pieces.',tagFx:'Complex effects · vertical',macroT:'Macro lens',tagCin:'Cinematic · 4K',tagJuzz:'Motion & compositing · 4K',
+  s3l:'Expert content',s3h:'Reels for experts',s3p:'Talking head, B-roll and motion graphics in one story. Full production, including a hybrid AI pipeline. I personally sell my own products through these videos.',tagExp1:'Expert format · talking head + motion + B-roll',expT1:'If you make content',expT2:'My secret for camera',expS1:'Expert Reels · selling services and products',expS2:'Expert Reels · selling services and products',tagExp2:'Expert format · full production, AI hybrid pipeline',
+  s4l:'Results',s4h:'My results',gridN:'Real Reels from my profile, views shown on each.',st1:'views on one educational Reel',st2:'saves',st3:'shares in Direct',st4:'likes',st5:'comments',stN:'Saves and shares matter more than likes: viewers keep the video and send it to others.',
+  s5l:'Automation',s5h:'Auto-replies that grow your reach',s5p1:'People comment a keyword under the Reel, an auto-reply sends them to Direct, and the funnel runs on its own. These are real “Хочу пак” (“I want the pack”) messages that came from one Reel. Names and avatars are hidden.',s5p2:'I can set up the same system for your profile. For an extra fee I can take over full profile management: content, editing and auto-replies.',ctaC2:'Discuss a project ↓',
+  s6l:'What I do',s6h:'How we can work together',v1h:'Selling Reels',v1p:'High-quality videos for experts, product reviews and ads. With motion graphics and AI video.',v3h:'AI video',v3p:'Videos from your idea, 3D render or reference. A full AI creation cycle, no filming.',v4h:'Full profile management',v4p:'From content plan to setting up automations.',
+  s7l:'Contact',s7h:'Tell me about your project',loc:'Currently in Tbilisi. Available for on-location shoots and business trips.'},
+ ru:{nWork:'Работы',nRes:'Результаты',nCon:'Контакты',role:'Видеомонтажёр · AI-креатор',h1:'Продакшн для брендов и <em>экспертов.</em>',
+  lead:'Видеомонтаж, моушн-графика и AI-продакшн. Создаю контент, который продаёт.',
+  ctaC:'Написать ↓',ctaW:'Смотреть работы',n1:'просмотров в Instagram за последние 30 дней',n2:'просмотров у лучшего Reels',n3:'сохранений у одного Reels',n4:'подписчиков, набранных короткими видео',
+  s1l:'Коммерческие',s1h:'Авто и детейлинг',s1p:'Вертикальная реклама для автостудий: чистый монтаж, ритм и цвет, где главный герой — машина.',tagCom:'Коммерческое · 4K вертикаль',
+  s2l:'Динамичный монтаж',s2h:'Сложные эффекты и кино',s2p:'Сложный композитинг, ускорения и монтаж под звук, плюс кинематографичные ролики.',tagFx:'Сложные эффекты · вертикаль',macroT:'Макролинза',tagCin:'Кинематографичный · 4K',tagJuzz:'Моушн и композитинг · 4K',
+  s3l:'Экспертный контент',s3h:'Reels для экспертов',s3p:'Говорящая голова, B-roll и моушн-графика в одной истории. Полный продакшн, включая гибридный пайплайн с AI. Я лично продаю собственные товары через такие видео.',tagExp1:'Экспертный формат · говорящая голова + моушн + B-roll',expT1:'Если ты делаешь контент',expT2:'Мой секрет для камеры',expS1:'Экспертные Reels · продажа услуг и продуктов',expS2:'Экспертные Reels · продажа услуг и продуктов',tagExp2:'Экспертный формат · полный продакшн, гибрид с AI',
+  s4l:'Результаты',s4h:'Мои результаты',gridN:'Реальные Reels с моего профиля, просмотры на каждом.',st1:'просмотров у одного обучающего Reels',st2:'сохранений',st3:'отправок в директ',st4:'лайков',st5:'комментариев',stN:'Сохранения и отправки важнее лайков: зритель оставляет видео себе и пересылает другим.',
+  s5l:'Автоматизация',s5h:'Автоответы, которые растят охват',s5p1:'Человек пишет кодовое слово в комментариях, автоответ присылает ему сообщение в директ, и воронка работает сама. Это реальные сообщения «Хочу пак», которые пришли с одного Reels. Имена и аватарки скрыты.',s5p2:'Могу настроить такую же систему для вашего профиля. За дополнительную плату возьму полное ведение профиля: контент, монтаж и автоответы.',ctaC2:'Обсудить проект ↓',
+  s6l:'Что делаю',s6h:'Как можем работать',v1h:'Продающие Reels',v1p:'Высококачественные видео для экспертов, обзоры товаров и реклама. С использованием моушн-графики и AI-видео.',v3h:'AI-видео',v3p:'Ролики по вашей идее, 3D-рендеру или референсу. Полный цикл AI-создания без съёмки.',v4h:'Полное ведение профиля',v4p:'От контент-плана до настройки автоматизаций.',
+  s7l:'Контакты',s7h:'Расскажите о проекте',loc:'Сейчас в Тбилиси. Готов к выездным съёмкам и командировкам.'}
+};
+function setLang(l){document.documentElement.lang=l;
+  document.querySelectorAll('[data-i]').forEach(e=>{const v=T[l][e.dataset.i];if(v!=null)e.innerHTML=v});
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+  try{localStorage.setItem('lang',l)}catch(e){}}
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+const q=new URLSearchParams(location.search).get('lang');let sv=null;try{sv=localStorage.getItem('lang')}catch(e){}
+setLang(q||sv||'en');
+// большое окно по клику на видео
+const lb=document.getElementById('lb'),lv=lb.querySelector('video');let cur=null;
+function openLb(v){cur=v;v.pause();lv.poster=v.poster;lv.src=v.getAttribute('src').replace('.mp4','_hq.mp4');lv.muted=false;lb.classList.add('on');document.body.style.overflow='hidden';lv.play().catch(()=>{lv.muted=true;lv.play().catch(()=>{})})}
+function closeLb(){lv.pause();lv.removeAttribute('src');lv.load();lb.classList.remove('on');document.body.style.overflow='';if(cur){cur.play().catch(()=>{});cur=null}}
+document.querySelectorAll('.vid').forEach(d=>d.addEventListener('click',e=>{if(e.target.closest('.snd'))return;openLb(d.querySelector('video'))}));
+lb.addEventListener('click',e=>{if(e.target!==lv)closeLb()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('on'))closeLb()});
+// видео: играют, пока видны; звук по кнопке
+document.querySelectorAll('.snd').forEach(b=>b.addEventListener('click',()=>{const v=b.previousElementSibling;v.muted=!v.muted;b.textContent=v.muted?'🔇':'🔊';if(!v.muted){v.currentTime=0;v.play().catch(()=>{})}}));
+const io=new IntersectionObserver(es=>es.forEach(e=>{const t=e.target;
+  if(t.tagName==='VIDEO'){if(e.isIntersecting){if(t.preload==='none'){t.preload='auto';t.load()}t.play().catch(()=>{})}else t.pause();return}
+  if(e.isIntersecting){t.classList.add('in');io.unobserve(t)}}),{threshold:.15});
+document.querySelectorAll('video[data-lazy],.rv').forEach(el=>io.observe(el));
+</script>
+</body></html>
